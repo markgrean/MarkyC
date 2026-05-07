@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Grean D. Celera — Sales & Operations Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --navy-soft: #243B55;
+  --gold: #C9A84C;
+  --gold-light: #E8CB80;
+  --gold-pale: #F5EDD0;
+  --white: #FFFFFF;
+  --rule: rgba(201,168,76,0.28);
+  --text-muted: rgba(255,255,255,0.52);
+  --text-soft: rgba(255,255,255,0.68);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.3rem 5vw;
+  background: rgba(13,27,42,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-monogram { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold); letter-spacing: 0.05em; }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold-light); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 9rem 5vw 5rem; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 42%; height: 100%; background: var(--navy-mid);
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%); z-index: 0;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(201,168,76,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.035) 1px, transparent 1px);
+  background-size: 64px 64px; z-index: 0;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; width: 100%; margin: 0 auto;
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center;
+}
+.hero-left { animation: fadeUp 0.8s ease both; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+}
+.hero-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1.04; font-weight: 900; color: var(--white); }
+.hero-name-accent { color: var(--gold); display: block; }
+
+.hero-title-line {
+  font-size: clamp(0.82rem, 1.2vw, 1rem); font-weight: 300;
+  color: var(--text-muted); letter-spacing: 0.05em;
+  margin: 0.8rem 0 1.8rem; border-left: 2px solid var(--gold); padding-left: 1rem;
+}
+
+.hero-summary { font-size: 0.98rem; line-height: 1.88; color: var(--text-soft); font-weight: 300; max-width: 500px; margin-bottom: 2.25rem; }
+.hero-summary strong { color: var(--gold-light); font-weight: 600; }
+
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.82rem 1.9rem; border-radius: 4px;
+  font-size: 0.84rem; font-weight: 600; letter-spacing: 0.06em;
+  text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+.hero-right { animation: fadeUp 0.8s 0.18s ease both; display: flex; flex-direction: column; gap: 1.1rem; }
+.stat-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 1.4rem 1.6rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.stat-card:hover { border-color: rgba(201,168,76,0.35); background: rgba(255,255,255,0.07); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; min-width: 80px; }
+.stat-label { font-size: 0.86rem; font-weight: 400; color: var(--text-muted); line-height: 1.5; }
+.stat-label strong { display: block; font-size: 0.96rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+
+/* SECTIONS */
+.section { padding: 6rem 5vw; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.75rem; }
+.section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 700; color: var(--white); line-height: 1.15; }
+.rule-line { flex: 1; height: 1px; background: var(--rule); }
+
+/* ABOUT */
+.about-bg { background: var(--navy); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
+.about-text p { font-size: 0.97rem; line-height: 1.9; color: var(--text-soft); font-weight: 300; margin-bottom: 1.2rem; }
+.about-text p strong { color: var(--gold-light); font-weight: 600; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+.info-item {
+  padding: 0.9rem 1.1rem; border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 6px; background: rgba(255,255,255,0.03);
+}
+.info-item .label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+.info-item .value { font-size: 0.88rem; color: var(--text-soft); font-weight: 400; }
+
+/* EXPERTISE */
+.expertise-bg { background: var(--navy-mid); }
+.expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+.expertise-card {
+  padding: 1.6rem; border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px; background: rgba(13,27,42,0.65);
+  transition: border-color 0.25s, transform 0.25s; position: relative; overflow: hidden;
+}
+.expertise-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+}
+.expertise-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.expertise-card:hover::before { transform: scaleX(1); }
+.exp-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: rgba(201,168,76,0.16); line-height: 1; margin-bottom: 0.65rem; }
+.expertise-card h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+.expertise-card p { font-size: 0.83rem; line-height: 1.68; color: var(--text-muted); font-weight: 300; }
+
+/* HIGHLIGHTS / ACHIEVEMENTS */
+.highlights-bg { background: var(--navy); }
+.highlight-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+.hcard {
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+  padding: 1.75rem; background: rgba(255,255,255,0.03);
+  transition: border-color 0.2s, background 0.2s;
+  position: relative; overflow: hidden;
+}
+.hcard:hover { border-color: var(--rule); background: rgba(255,255,255,0.055); }
+.hcard-company { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.hcard h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 1rem; line-height: 1.35; }
+.hcard-achievements { display: flex; flex-direction: column; gap: 0.55rem; }
+.achievement {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.84rem; line-height: 1.6; color: var(--text-soft); font-weight: 300;
+}
+.achievement::before { content: '▸'; color: var(--gold); font-size: 0.7rem; margin-top: 0.28rem; flex-shrink: 0; }
+
+/* TIMELINE */
+.timeline-bg { background: var(--navy-mid); }
+.timeline { position: relative; padding-left: 2.5rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0.4rem; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.05));
+}
+.titem { position: relative; margin-bottom: 2.5rem; }
+.titem::before {
+  content: ''; position: absolute; left: -2.5rem; top: 0.4rem;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+  border: 2px solid var(--navy-mid); box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+}
+.titem-period { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.titem h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.15rem; }
+.titem-company { font-size: 0.84rem; color: var(--text-muted); font-weight: 300; margin-bottom: 0.55rem; font-style: italic; }
+.titem-desc { font-size: 0.87rem; line-height: 1.74; color: rgba(255,255,255,0.42); font-weight: 300; }
+
+/* EDUCATION & CERTS */
+.edu-bg { background: var(--navy); }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+.edu-list { display: flex; flex-direction: column; gap: 1rem; }
+.edu-item {
+  padding: 1.2rem 1.5rem; border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 6px; background: rgba(255,255,255,0.03);
+  border-left: 3px solid var(--gold);
+}
+.edu-item h4 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+.edu-item span { font-size: 0.8rem; color: var(--text-muted); font-weight: 300; }
+.cert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.cert-item { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.85rem; color: var(--text-soft); font-weight: 300; line-height: 1.5; }
+.cert-item::before { content: '✦'; color: var(--gold); font-size: 0.6rem; margin-top: 0.35rem; flex-shrink: 0; }
+
+/* CONTACT */
+.contact-bg { background: var(--navy-mid); text-align: center; }
+.contact-inner { max-width: 700px; margin: 0 auto; }
+.contact-inner h2 { margin-bottom: 1rem; }
+.contact-sub { font-size: 0.97rem; line-height: 1.82; color: var(--text-muted); font-weight: 300; margin-bottom: 2.5rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; text-align: left; }
+.contact-item {
+  padding: 1.1rem 1.4rem; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; background: rgba(255,255,255,0.04);
+}
+.contact-item .clabel { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.contact-item a, .contact-item p { font-size: 0.9rem; color: var(--text-soft); text-decoration: none; font-weight: 400; }
+.contact-item a:hover { color: var(--gold-light); }
+.contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* FOOTER */
+footer { background: var(--navy); text-align: center; padding: 2rem; font-size: 0.76rem; color: rgba(255,255,255,0.18); letter-spacing: 0.06em; border-top: 1px solid rgba(201,168,76,0.1); }
+
+/* INTERESTS */
+.interest-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.itag { padding: 0.38rem 1rem; border-radius: 100px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.22); font-size: 0.8rem; color: var(--gold-light); font-weight: 400; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero::before { display: none; }
+  .hero-right { display: none; }
+  .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .nav-links { display: none; }
+  .section { padding: 4rem 1.5rem; }
+  .hero { padding: 8rem 1.5rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-monogram">MGC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">Sales &amp; Operations Professional</div>
+      <h1>
+        Mark Grean<br>
+        <span class="hero-name-accent">D. Celera</span>
+      </h1>
+      <div class="hero-title-line">Retail &nbsp;·&nbsp; Petroleum &nbsp;·&nbsp; Brokerage &nbsp;·&nbsp; FMCG &nbsp;·&nbsp; Bohol, Philippines</div>
+      <p class="hero-summary">
+        Seasoned sales and operations leader with <strong>16+ years of cross-industry experience</strong>. Known for territory expansion, distributor activation, people development, and delivering measurable results in both B2B and retail environments.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-gold">Get in touch →</a>
+        <a href="#highlights" class="btn btn-outline">See highlights</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-num">16+</div>
+        <div class="stat-label">
+          <strong>Years in Corporate Sales</strong>
+          Across retail, petroleum, FMCG &amp; brokerage
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">300%</div>
+        <div class="stat-label">
+          <strong>Feed Sales Growth</strong>
+          Achieved at San Miguel Foods in under 2 years
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">96%</div>
+        <div class="stat-label">
+          <strong>Area Penetration Rate</strong>
+          Up from 41% — a 55-point increase in market reach
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-bg" id="about">
+  <div class="section-inner">
+    <div class="section-heading">
+      <span class="section-label">About</span>
+      <div class="rule-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h2 style="margin-bottom:1.5rem;">Who I am</h2>
+        <div class="about-text">
+          <p>
+            I'm <strong>Mark Grean D. Celera</strong>, a sales and operations professional based in Tagbilaran City, Bohol. Over the course of my career, I've worked across some of the most competitive industries in the Philippines — from fuel retail and FMCG to real estate brokerage and corporate benefits.
+          </p>
+          <p>
+            My strength lies in combining <strong>analytical sales planning with hands-on leadership</strong>. I don't just manage teams — I build them, develop them, and push them toward results that speak for themselves. Whether it's expanding territory penetration, activating distributor networks, or growing market share, I deliver.
+          </p>
+          <p>
+            I bring a rare mix of field-level execution and strategic thinking — shaped by years of navigating diverse industries, building client trust, and turning underperforming accounts into top contributors.
+          </p>
+        </div>
+        <div class="interest-tags" style="margin-top:1.5rem;">
+          <span class="itag">Music</span>
+          <span class="itag">Sports</span>
+          <span class="itag">Farming</span>
+          <span class="itag">Books</span>
+          <span class="itag">Movies</span>
+          <span class="itag">Cooking</span>
+          <span class="itag">Technology</span>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:1.25rem;">
+          <p class="section-label" style="margin-bottom:1rem;">Personal Info</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="label">Age</div>
+            <div class="value">37</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Birthdate</div>
+            <div class="value">Nov 3, 1988</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Citizenship</div>
+            <div class="value">Filipino</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Height</div>
+            <div class="value">5'10"</div>
+          </div>
+          <div class="info-item" style="grid-column: 1 / -1;">
+            <div class="label">Languages</div>
+            <div class="value">English &nbsp;·&nbsp; Tagalog &nbsp;·&nbsp; Cebuano</div>
+          </div>
+          <div class="info-item" style="grid-column: 1 / -1;">
+            <div class="label">Location</div>
+            <div class="value">Rizal St., Cogon District, Tagbilaran City, Bohol</div>
+          </div>
+          <div class="info-item" style="grid-column: 1 / -1;">
+            <div class="label">Contact</div>
+            <div class="value">0965-337-0964 &nbsp;/&nbsp; 0999-226-8455</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="section expertise-bg" id="expertise">
+  <div class="section-inner">
+    <div class="section-heading">
+      <span class="section-label">Core Expertise</span>
+      <div class="rule-line"></div>
+    </div>
+    <h2 style="margin-bottom:2.25rem;">What I bring to the table</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="exp-number">01</div>
+        <h3>Sales Operations & Territory Management</h3>
+        <p>Designing coverage strategies, route planning, and execution frameworks that maximize penetration and sustainable volume growth.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-number">02</div>
+        <h3>Distributor & Channel Activation</h3>
+        <p>Activating and strengthening distributor networks to optimize inventory turnover, product movement, and channel performance.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-number">03</div>
+        <h3>People Development & Sales Training</h3>
+        <p>Building and coaching high-performing teams — from frontline staff to regional managers — with structured training programs and accountability systems.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-number">04</div>
+        <h3>Marketing & Trade Execution</h3>
+        <p>Driving brand presence and sell-out through well-planned trade programs, promotional activations, and market development initiatives.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-number">05</div>
+        <h3>Business Development & Client Acquisition</h3>
+        <p>Identifying and converting new accounts — from corporate clients to broker partners — with a consultative, relationship-first approach.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="exp-number">06</div>
+        <h3>Process & Audit Compliance</h3>
+        <p>Implementing operational standards, audit frameworks, and corrective action plans that reduce losses and align teams with business requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER HIGHLIGHTS -->
+<section class="section highlights-bg" id="highlights">
+  <div class="section-inner">
+    <div class="section-heading">
+      <span class="section-label">Career Highlights</span>
+      <div class="rule-line"></div>
+    </div>
+    <h2 style="margin-bottom:2.25rem;">Numbers that speak for themselves</h2>
+    <div class="highlight-cards">
+      <div class="hcard">
+        <div class="hcard-company">San Miguel Foods, Inc. (B-Meg Feeds)</div>
+        <h3>Sales Account Specialist – Bohol</h3>
+        <div class="hcard-achievements">
+          <div class="achievement">Achieved 300% feed sales growth within two years of taking over the Bohol territory.</div>
+          <div class="achievement">Grew dog food sales by a remarkable 1,533% and veterinary medicine by 344%.</div>
+          <div class="achievement">Increased area penetration from 41% to 96% — a 55-point leap in market reach.</div>
+          <div class="achievement">Boosted market share by 37% and delivered 103% annual sales growth vs. prior year.</div>
+          <div class="achievement">Implemented structured customer coverage programs for sustainable volume growth.</div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-company">Storm Benefits (Storm Flex System Inc.)</div>
+        <h3>Operations Manager / OIC – Visayas</h3>
+        <div class="hcard-achievements">
+          <div class="achievement">Acquired top corporate accounts including Cebu Pacific, Nestlé, QBE, and GMR.</div>
+          <div class="achievement">Partnered with major brands — Apple, Jollibee, Samsung, and Ayala EGC — for merchant programs.</div>
+          <div class="achievement">Led full operations setup and client servicing across the entire Visayas region.</div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-company">Seaoil Philippines, Inc.</div>
+        <h3>Training Officer — National Rollout</h3>
+        <div class="hcard-achievements">
+          <div class="achievement">Opened 27 fuel stations nationwide as part of a major national expansion program.</div>
+          <div class="achievement">Authored comprehensive sales and operations training modules from scratch.</div>
+          <div class="achievement">Trained 31 branch sales staff, 27 sales coaches, and 9 management trainees.</div>
+          <div class="achievement">Built and standardized national sales training programs across multiple branches.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="section timeline-bg" id="experience">
+  <div class="section-inner">
+    <div class="section-heading">
+      <span class="section-label">Career Timeline</span>
+      <div class="rule-line"></div>
+    </div>
+    <h2 style="margin-bottom:2.75rem;">Full work history</h2>
+    <div class="timeline">
+
+      <div class="titem">
+        <div class="titem-period">Sept 2021 – Dec 2024</div>
+        <h3>Sales Account Specialist – Bohol</h3>
+        <div class="titem-company">San Miguel Foods, Inc. (B-Meg Feeds)</div>
+        <div class="titem-desc">Drove exceptional territory growth across feed, dog food, and veterinary medicine product lines. Expanded area penetration from 41% to 96% through structured coverage and follow-through programs.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">May 2021 – Aug 2021</div>
+        <h3>Regional Sales Manager – Visayas &amp; Mindanao</h3>
+        <div class="titem-company">Jelma Philippines, Inc.</div>
+        <div class="titem-desc">Oversaw regional distribution and sales execution across multiple provinces. Strengthened key distributor relationships and optimized inventory turnover and product movement.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">Oct 2020 – Mar 2021</div>
+        <h3>Senior Audit Officer – Visayas</h3>
+        <div class="titem-company">Warbucks Southern Corp. – Rephil</div>
+        <div class="titem-desc">Conducted operational and compliance audits for fuel stations and regional operations. Introduced corrective action frameworks to align with business standards and minimize losses.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">Jan 2019 – Jul 2020</div>
+        <h3>Broker Management Officer – Cebu North</h3>
+        <div class="titem-company">Primary Homes Inc.</div>
+        <div class="titem-desc">Supported and developed broker partners to drive property sales. Enhanced broker engagement through data-driven incentives and targeted sales events.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">Oct 2014 – Feb 2016</div>
+        <h3>Operations Manager / OIC – Visayas</h3>
+        <div class="titem-company">Storm Benefits (Storm Flex System Inc.)</div>
+        <div class="titem-desc">Acquired top corporate accounts including Cebu Pacific, Nestlé, QBE, and GMR. Partnered with Apple, Jollibee, Samsung, and Ayala EGC for merchant programs. Led full regional operations setup and client servicing.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">Jul 2013 – May 2014</div>
+        <h3>Training Officer</h3>
+        <div class="titem-company">Seaoil Philippines, Inc.</div>
+        <div class="titem-desc">Opened 27 fuel stations nationwide. Authored training modules and trained 31 branch sales staff, 27 sales coaches, and 9 management trainees. Standardized national sales training programs.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">May 2012 – May 2013</div>
+        <h3>Sales &amp; Marketing Supervisor</h3>
+        <div class="titem-company">LACADA Corporation</div>
+        <div class="titem-desc">Managed provincial distribution channels in Cebu and Zamboanga Peninsula. Developed promotional programs that improved brand presence in key markets.</div>
+      </div>
+
+      <div class="titem">
+        <div class="titem-period">2011 – 2012</div>
+        <h3>Station Manager</h3>
+        <div class="titem-company">Seaoil Refilling Station (2A–2G)</div>
+        <div class="titem-desc">Progressed from crew to manager within one year through strong operational performance. Managed daily retail operations, cash control, and local marketing initiatives.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section class="section edu-bg" id="education">
+  <div class="section-inner">
+    <div class="section-heading">
+      <span class="section-label">Education &amp; Certifications</span>
+      <div class="rule-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div>
+        <h2 style="margin-bottom:1.75rem;">Education</h2>
+        <div class="edu-list">
+          <div class="edu-item">
+            <h4>BS Nursing</h4>
+            <span>Cebu Institute of Technology – University &nbsp;·&nbsp; 2011</span>
+          </div>
+          <div class="edu-item">
+            <h4>BS Psychology</h4>
+            <span>Silliman University &nbsp;·&nbsp; 2009</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin-bottom:1.75rem;">Certifications &amp; Trainings</h2>
+        <div class="cert-list">
+          <div class="cert-item">Civil Service Examination – Professional &nbsp;·&nbsp; CSC Cebu City (2014)</div>
+          <div class="cert-item">Basic Life Support &nbsp;·&nbsp; Vicente Sotto Memorial Medical Center (2010)</div>
+          <div class="cert-item">Basic Station Operation Training Program &nbsp;·&nbsp; Seaoil Philippines Inc. (2013)</div>
+          <div class="cert-item">StrengthFinder Workshop &nbsp;·&nbsp; Seaoil Philippines Inc. (2013)</div>
+          <div class="cert-item">B.O.N.E. Program &nbsp;·&nbsp; Seaoil Philippines Inc. (2013)</div>
+          <div class="cert-item">Fleet Card System Seminar &nbsp;·&nbsp; Seaoil Philippines Inc. (2012)</div>
+          <div class="cert-item">POS Training &nbsp;·&nbsp; Seaoil Philippines Inc. (2012)</div>
+          <div class="cert-item">Strengthening Our Core Workshop &nbsp;·&nbsp; Seaoil Philippines Inc. (2013)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="contact-inner">
+    <div class="section-heading" style="justify-content:center; margin-bottom:1.5rem;">
+      <span class="section-label">Contact</span>
+    </div>
+    <h2>Let's connect</h2>
+    <p class="contact-sub">
+      Open to new opportunities, collaborations, or just a conversation about sales, operations, and leadership. Reach out anytime.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="clabel">Email</div>
+        <a href="mailto:grean.stormbenefits@gmail.com">grean.stormbenefits@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="clabel">Alt Email</div>
+        <a href="mailto:markgreancelera@gmail.com">markgreancelera@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="clabel">Mobile</div>
+        <p>0965-337-0964</p>
+      </div>
+      <div class="contact-item">
+        <div class="clabel">Alt Mobile</div>
+        <p>0999-226-8455</p>
+      </div>
+      <div class="contact-item" style="grid-column: 1 / -1;">
+        <div class="clabel">Location</div>
+        <p>Rizal Street, Cogon District, Tagbilaran City, Bohol, Philippines</p>
+      </div>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:markgreancelera@gmail.com" class="btn btn-gold">✉ Send an email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Mark Grean D. Celera &nbsp;·&nbsp; Sales &amp; Operations Professional &nbsp;·&nbsp; Tagbilaran City, Bohol</p>
+</footer>
+
+</body>
+</html>
